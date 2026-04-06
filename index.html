@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EUROWORK 2020 — Визы в Англию и Канаду</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --yellow: #ffd600;
+        --yellow-dark: #e6b800;
+        --black: #111111;
+        --white: #ffffff;
+        --bg: #fafafa;
+        --bg2: #fffbe6;
+        --text: #111111;
+        --muted: #666666;
+        --border: #eeeeee;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      .banned-bar {
+        background: #ff3b30;
+        color: white;
+        text-align: center;
+        padding: 11px 20px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .banned-bar a {
+        color: #ffd600;
+        text-decoration: none;
+        font-weight: 900;
+        border-bottom: 2px solid #ffd600;
+      }
+
+      nav {
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 40px;
+        border-bottom: 4px solid var(--yellow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.07);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-circle {
+        width: 52px;
+        height: 52px;
+        background: var(--yellow);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .logo-circle span {
+        font-family: "Bebas Neue", cursive;
+        color: var(--black);
+        font-size: 10px;
+        line-height: 1.1;
+        text-align: center;
+      }
+      .logo-text {
+        font-family: "Bebas Neue", cursive;
+        font-size: 24px;
+        color: var(--black);
+        letter-spacing: 2px;
+        line-height: 1;
+      }
+      .nav-cta {
+        background: var(--yellow);
+        color: var(--black);
+        font-weight: 900;
+        font-size: 14px;
+        padding: 12px 26px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: inline-block;
+        border-radius: 3px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .nav-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(255, 214, 0, 0.5);
+      }
+
+      .hero {
+        background: var(--yellow);
+        padding: 80px 40px 70px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "✈";
+        position: absolute;
+        right: -10px;
+        bottom: -40px;
+        font-size: 220px;
+        opacity: 0.07;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: var(--black);
+        color: var(--yellow);
+        font-weight: 900;
+        font-size: 12px;
+        padding: 6px 20px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+        border-radius: 2px;
+      }
+      .hero h1 {
+        font-family: "Bebas Neue", cursive;
+        font-size: clamp(56px, 11vw, 120px);
+        line-height: 0.92;
+        letter-spacing: 2px;
+        color: var(--black);
+        margin-bottom: 18px;
+      }
+      .hero h1 .outline {
+        -webkit-text-stroke: 3px var(--black);
+        color: transparent;
+      }
+      .hero-sub {
+        font-size: 17px;
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.6);
+        max-width: 520px;
+        margin: 0 auto 14px;
+        line-height: 1.55;
+      }
+      .hero-salary {
+        font-family: "Bebas Neue", cursive;
+        font-size: 46px;
+        color: var(--black);
+        letter-spacing: 2px;
+        margin-bottom: 36px;
+        background: var(--white);
+        display: inline-block;
+        padding: 6px 28px;
+        border-radius: 3px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--black);
+        color: var(--yellow);
+        font-weight: 900;
+        font-size: 16px;
+        padding: 18px 44px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        border-radius: 3px;
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--black);
+        font-weight: 700;
+        font-size: 16px;
+        padding: 17px 38px;
+        border: 2.5px solid var(--black);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: background 0.15s;
+        border-radius: 3px;
+      }
+      .btn-outline:hover {
+        background: rgba(0, 0, 0, 0.08);
+      }
+
+      .stats {
+        background: var(--black);
+        padding: 28px 40px;
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Bebas Neue", cursive;
+        font-size: 50px;
+        color: var(--yellow);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .banned-section {
+        background: #fff3f3;
+        padding: 70px 40px;
+        text-align: center;
+        border-top: 5px solid #ff3b30;
+        border-bottom: 5px solid #ff3b30;
+      }
+      .banned-section .icon {
+        font-size: 60px;
+        margin-bottom: 16px;
+        display: block;
+        animation: shake 1.5s infinite;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: rotate(0);
+        }
+        25% {
+          transform: rotate(-5deg);
+        }
+        75% {
+          transform: rotate(5deg);
+        }
+      }
+      .banned-section h2 {
+        font-family: "Bebas Neue", cursive;
+        font-size: clamp(30px, 7vw, 68px);
+        color: #ff3b30;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+      }
+      .banned-section p {
+        font-size: 17px;
+        color: #444;
+        max-width: 520px;
+        margin: 0 auto 30px;
+        line-height: 1.6;
+      }
+      .tg-big-btn {
+        background: #229ed9;
+        color: white;
+        font-weight: 900;
+        font-size: 18px;
+        padding: 20px 52px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        border-radius: 4px;
+      }
+      .tg-big-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 40px rgba(34, 158, 217, 0.4);
+      }
+
+      .section-title {
+        font-family: "Bebas Neue", cursive;
+        font-size: clamp(34px, 6vw, 62px);
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 8px;
+        color: var(--black);
+      }
+      .section-title .y {
+        color: var(--yellow-dark);
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 48px;
+      }
+
+      .directions {
+        padding: 80px 40px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 22px;
+      }
+      .card {
+        background: var(--white);
+        border: 2px solid var(--border);
+        padding: 34px 28px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+        border-radius: 8px;
+      }
+      .card:hover {
+        border-color: var(--yellow);
+        transform: translateY(-5px);
+        box-shadow: 0 14px 50px rgba(0, 0, 0, 0.1);
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--yellow);
+        border-radius: 8px 8px 0 0;
+      }
+      .card-flag {
+        font-size: 48px;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .card-country {
+        font-family: "Bebas Neue", cursive;
+        font-size: 32px;
+        color: var(--black);
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+      }
+      .card-type {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+      .salary-range {
+        background: var(--yellow);
+        color: var(--black);
+        font-weight: 900;
+        font-size: 22px;
+        padding: 9px 18px;
+        display: inline-block;
+        margin-bottom: 20px;
+        border-radius: 3px;
+      }
+      .card-features {
+        list-style: none;
+        margin-bottom: 26px;
+      }
+      .card-features li {
+        font-size: 14px;
+        color: #333;
+        padding: 7px 0;
+        border-bottom: 1px solid #f2f2f2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-features li::before {
+        content: "✓";
+        color: var(--yellow-dark);
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .card-btn {
+        width: 100%;
+        background: var(--yellow);
+        color: var(--black);
+        font-weight: 900;
+        font-size: 14px;
+        padding: 14px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        letter-spacing: 1px;
+        transition: opacity 0.15s;
+        border-radius: 3px;
+      }
+      .card-btn:hover {
+        opacity: 0.85;
+      }
+
+      .how {
+        background: var(--bg2);
+        padding: 80px 40px;
+      }
+      .steps {
+        display: flex;
+        gap: 0;
+        max-width: 1000px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+      }
+      .step {
+        flex: 1;
+        min-width: 200px;
+        text-align: center;
+        padding: 28px 20px;
+        position: relative;
+      }
+      .step:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        right: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 26px;
+        color: var(--yellow-dark);
+        font-weight: 900;
+      }
+      .step-num {
+        font-family: "Bebas Neue", cursive;
+        font-size: 68px;
+        color: rgba(0, 0, 0, 0.06);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .step-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+        display: block;
+      }
+      .step-title {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--black);
+        margin-bottom: 8px;
+      }
+      .step-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .visas {
+        padding: 80px 40px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .visas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .visa-slot {
+        aspect-ratio: 16/10;
+        background: #f2f2f2;
+        border: 2px solid #e0e0e0;
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .visa-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .reviews {
+        background: var(--white);
+        padding: 80px 40px;
+      }
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .video-slot {
+        aspect-ratio: 9/16;
+        max-height: 400px;
+        background: #111;
+        border: 2px solid #e0e0e0;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+      .video-slot video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .review-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+        padding: 24px 16px 16px;
+        z-index: 3;
+      }
+      .review-label p {
+        font-size: 13px;
+        font-weight: 700;
+        color: white;
+      }
+      .review-label small {
+        font-size: 11px;
+        color: var(--yellow);
+      }
+
+      .why {
+        background: var(--bg2);
+        padding: 80px 40px;
+      }
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .why-item {
+        padding: 28px;
+        background: var(--white);
+        border-left: 5px solid var(--yellow);
+        border-radius: 0 8px 8px 0;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+        transition: transform 0.15s;
+      }
+      .why-item:hover {
+        transform: translateY(-3px);
+      }
+      .why-icon {
+        font-size: 34px;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .why-title {
+        font-weight: 900;
+        font-size: 15px;
+        color: var(--black);
+        margin-bottom: 8px;
+      }
+      .why-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .final-cta {
+        background: var(--yellow);
+        padding: 80px 40px;
+        text-align: center;
+      }
+      .final-cta h2 {
+        font-family: "Bebas Neue", cursive;
+        font-size: clamp(36px, 7vw, 80px);
+        color: var(--black);
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+        line-height: 0.95;
+      }
+      .final-cta p {
+        font-size: 17px;
+        color: rgba(0, 0, 0, 0.6);
+        margin-bottom: 36px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        font-weight: 600;
+      }
+      .tg-btn-black {
+        background: var(--black);
+        color: var(--white);
+        font-weight: 900;
+        font-size: 18px;
+        padding: 20px 56px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        border-radius: 4px;
+      }
+      .tg-btn-black:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 50px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        background: var(--black);
+        padding: 34px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      footer .f-logo {
+        font-family: "Bebas Neue", cursive;
+        font-size: 22px;
+        color: var(--yellow);
+        letter-spacing: 3px;
+      }
+      footer .f-links {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      footer .f-links a {
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: color 0.15s;
+      }
+      footer .f-links a:hover {
+        color: var(--yellow);
+      }
+      footer .f-copy {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.22);
+      }
+
+      .float-tg {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 999;
+        background: #229ed9;
+        color: white;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        text-decoration: none;
+        box-shadow: 0 6px 30px rgba(34, 158, 217, 0.55);
+        animation: bounce 2.5s infinite;
+      }
+      .float-tg:hover {
+        transform: scale(1.1) !important;
+        animation: none;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          padding: 12px 18px;
+        }
+        .hero {
+          padding: 54px 18px 46px;
+        }
+        .stats {
+          gap: 28px;
+          padding: 22px 18px;
+        }
+        .directions,
+        .visas {
+          padding: 56px 18px;
+        }
+        .banned-section,
+        .how,
+        .reviews,
+        .why,
+        .final-cta {
+          padding: 56px 18px;
+        }
+        footer {
+          padding: 28px 18px;
+        }
+        .step:not(:last-child)::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banned-bar">
+      ⚠️ Наш Instagram @eurowork2020 с 132.000 подписчиков заблокировали!
+      <a href="https://t.me/euroworkalmaty" target="_blank">
+        Переходим в Telegram →</a
+      >
+    </div>
+
+    <nav>
+      <div class="logo">
+        <div class="logo-circle">
+          <span>EURO<br />WORK<br />2020</span>
+        </div>
+        <div class="logo-text">
+          EUROWORK<br /><span
+            style="font-size: 13px; letter-spacing: 5px; color: #aaa"
+            >2020</span
+          >
+        </div>
+      </div>
+      <a href="https://t.me/euroworkalmaty" target="_blank" class="nav-cta"
+        >✈️ НАПИСАТЬ В TELEGRAM</a
+      >
+    </nav>
+
+    <section class="hero">
+      <div class="hero-badge">🇬🇧 🇨🇦 Визы без отказа · По всему миру</div>
+      <h1>РАБОТА<br />В АНГЛИИ<br /><span class="outline">И КАНАДЕ</span></h1>
+      <p class="hero-sub">
+        Оформляем рабочие визы под ключ — анкеты, записи, консультации. Без
+        лишних нервов.
+      </p>
+      <div class="hero-salary">ЗАРПЛАТА ОТ $3 000 / МЕС</div>
+      <div class="hero-btns">
+        <a href="https://t.me/euroworkalmaty" target="_blank" class="btn-primary"
+          >✈️ Получить визу</a
+        >
+        <a href="#reviews" class="btn-outline">▶ Смотреть отзывы</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Лет работы</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">132К</div>
+        <div class="stat-label">Подписчиков было</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1000+</div>
+        <div class="stat-label">Виз оформлено</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Одобрений</div>
+      </div>
+    </div>
+
+    <section class="banned-section">
+      <span class="icon">🚫</span>
+      <h2>НАШ INSTAGRAM ЗАБЛОКИРОВАЛИ</h2>
+      <p>
+        У нас было <strong>132 000 подписчиков</strong>. Instagram без
+        предупреждения заблокировал <strong>@eurowork2020</strong>. Мы
+        продолжаем работать — все новости, вакансии и консультации теперь в
+        Telegram!
+      </p>
+      <a href="https://t.me/euroworkalmaty" target="_blank" class="tg-big-btn"
+        >✈ ПЕРЕЙТИ В НАШ TELEGRAM</a
+      >
+    </section>
+
+    <section class="directions">
+      <h2 class="section-title">НАШИ <span class="y">НАПРАВЛЕНИЯ</span></h2>
+      <p class="section-sub">
+        Рабочие визы с реальными вакансиями и достойной зарплатой
+      </p>
+      <div class="cards">
+        <div class="card">
+          <span class="card-flag">🇬🇧</span>
+          <div class="card-country">АНГЛИЯ</div>
+          <div class="card-type">Рабочая виза · Work Visa</div>
+          <div class="salary-range">от $3 000 / мес</div>
+          <ul class="card-features">
+            <li>Легальная работа в Великобритании</li>
+            <li>Помощь с документами под ключ</li>
+            <li>Запись в посольство</li>
+            <li>Строительство, сфера услуг, IT</li>
+            <li>Сопровождение до получения визы</li>
+          </ul>
+          <a href="https://t.me/euroworkalmaty" target="_blank" class="card-btn"
+            >ОФОРМИТЬ ВИЗУ →</a
+          >
+        </div>
+        <div class="card">
+          <span class="card-flag">🇨🇦</span>
+          <div class="card-country">КАНАДА</div>
+          <div class="card-type">Рабочая виза · Work Permit</div>
+          <div class="salary-range">от $3 500 / мес</div>
+          <ul class="card-features">
+            <li>Work Permit — рабочее разрешение</li>
+            <li>Программы для специалистов</li>
+            <li>Запись в канадское консульство</li>
+            <li>Торговля, строительство, агро</li>
+            <li>Путь к ПМЖ</li>
+          </ul>
+          <a href="https://t.me/euroworkalmaty" target="_blank" class="card-btn"
+            >ОФОРМИТЬ ВИЗУ →</a
+          >
+        </div>
+        <div class="card">
+          <span class="card-flag">🌍</span>
+          <div class="card-country">ЕВРОПА / МИР</div>
+          <div class="card-type">Шенген, США, Азия, Мексика</div>
+          <div class="salary-range">от $2 500 / мес</div>
+          <ul class="card-features">
+            <li>Шенгенские визы всех типов</li>
+            <li>Визы в США (B1/B2, рабочие)</li>
+            <li>Азия, Мексика, Латинская Америка</li>
+            <li>Консультация по любой стране</li>
+            <li>Возврат денег при отказе</li>
+          </ul>
+          <a href="https://t.me/euroworkalmaty" target="_blank" class="card-btn"
+            >ОФОРМИТЬ ВИЗУ →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2 class="section-title">КАК ЭТО <span class="y">РАБОТАЕТ</span></h2>
+      <p class="section-sub">Всего 4 шага до вашей рабочей визы</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <span class="step-icon">💬</span>
+          <div class="step-title">Пишете нам</div>
+          <div class="step-desc">Связываетесь в Telegram — отвечаем быстро</div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <span class="step-icon">📋</span>
+          <div class="step-title">Консультация</div>
+          <div class="step-desc">Подбираем визу под вашу ситуацию</div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <span class="step-icon">📄</span>
+          <div class="step-title">Документы</div>
+          <div class="step-desc">Готовим анкеты и записываем в посольство</div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <span class="step-icon">✈️</span>
+          <div class="step-title">Летите!</div>
+          <div class="step-desc">Получаете визу и отправляетесь работать</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visas">
+      <h2 class="section-title">НАШИ <span class="y">ВИЗЫ</span></h2>
+      <p class="section-sub">Реальные одобренные визы клиентов</p>
+      <div class="visas-grid" id="visasGrid"></div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <h2 class="section-title">VIDEO <span class="y">ОТЗЫВЫ</span></h2>
+      <p class="section-sub">
+        Наши клиенты уже работают в Англии и Канаде — смотрите сами
+      </p>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </section>
+
+    <section class="why">
+      <h2 class="section-title">ПОЧЕМУ <span class="y">МЫ</span></h2>
+      <p class="section-sub">EUROWORK 2020 — это не агентство, это гарантия</p>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-icon">💰</span>
+          <div class="why-title">Возврат денег при отказе</div>
+          <div class="why-desc">
+            Если визу не одобрили — возвращаем деньги. Без вопросов.
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">⚡</span>
+          <div class="why-title">Работаем быстро</div>
+          <div class="why-desc">
+            Подготовка документов от 3 дней. Запись в посольство сразу.
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">📍</span>
+          <div class="why-title">Офис в Алматы</div>
+          <div class="why-desc">
+            Ул. Тимирязева 28В — приходите на консультацию лично.
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">🌏</span>
+          <div class="why-title">Весь мир</div>
+          <div class="why-desc">
+            Англия, Канада, США, Европа, Азия, Мексика — оформляем везде.
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">🔑</span>
+          <div class="why-title">Под ключ</div>
+          <div class="why-desc">
+            От анкеты до получения визы — всё берём на себя.
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">⭐</span>
+          <div class="why-title">132К доверяли нам</div>
+          <div class="why-desc">
+            Instagram заблокировали — тысячи клиентов уже в нашем Telegram.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <h2>ГОТОВЫ<br />РАБОТАТЬ<br />ЗА РУБЕЖОМ?</h2>
+      <p>
+        Напишите нам прямо сейчас — консультация бесплатная. Отвечаем быстро.
+      </p>
+      <a href="https://t.me/euroworkalmaty" target="_blank" class="tg-btn-black"
+        >✈ НАПИСАТЬ В TELEGRAM</a
+      >
+    </section>
+
+    <footer>
+      <div class="f-logo">EUROWORK 2020</div>
+      <div class="f-links">
+        <a href="https://t.me/euroworkalmaty" target="_blank">Telegram</a>
+        <a href="https://wa.me/77714943295" target="_blank">WhatsApp</a>
+        <a href="#">Алматы, ул. Тимирязева 28В</a>
+      </div>
+      <div class="f-copy">© 2020–2026 EUROWORK 2020</div>
+    </footer>
+
+    <a
+      href="https://t.me/eurowork2020"
+      target="_blank"
+      class="float-tg"
+      title="Написать в Telegram"
+      >✈</a
+    >
+
+    <script>
+      // ── Visa photo slots (empty, ready for images) ──
+      const visasGrid = document.getElementById("visasGrid");
+      for (let i = 0; i < 6; i++) {
+        const slot = document.createElement("div");
+        slot.className = "visa-slot";
+        // Replace src="" with your actual photo path, e.g. src="visa1.jpg"
+        slot.innerHTML = `<img src="/visa${i + 1}.jpg" alt="Виза ${i + 1}" />`;
+        visasGrid.appendChild(slot);
+      }
+      // ── Video review slots (empty, ready for videos) ──
+      const reviewsGrid = document.getElementById("reviewsGrid");
+      const names = [
+        { name: "Наш клиент в Англии" },
+        { name: "Отзыв клиента" },
+      ];
+      for (let i = 0; i < 1; i++) {
+        const slot = document.createElement("div");
+        slot.className = "video-slot";
+        // Replace src="" with your actual video path, e.g. src="review1.mp4"
+        slot.innerHTML = `
+    <video src="/vis${i + 1}.MOV" controls playsinline></video>
+    <div class="review-label">
+      <p>${names[i].flag} ${names[i].name}</p>
+      <small>Рабочая виза · Одобрена ✓</small>
+    </div>
+  `;
+        reviewsGrid.appendChild(slot);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelector(a.getAttribute("href"))
+            ?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>
