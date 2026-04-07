@@ -1002,14 +1002,14 @@
         { name: "Наш клиент в Англии" },
         { name: "Отзыв клиента" },
       ];
-      for (let i = 0; i < 1; i++) {
+      for (let i = 0; i < 2; i++) {
         const slot = document.createElement("div");
         slot.className = "video-slot";
         // Replace src="" with your actual video path, e.g. src="review1.mp4"
         slot.innerHTML = `
     <video src="/vis${i + 1}.MOV" controls playsinline></video>
     <div class="review-label">
-      <p>${names[i].flag} ${names[i].name}</p>
+      <p>${names[i].name}</p>
       <small>Рабочая виза · Одобрена ✓</small>
     </div>
   `;
